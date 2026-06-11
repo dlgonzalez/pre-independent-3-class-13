@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 9: The World of News - Class 13</title>
+    <style>
+        :root {
+            /* Color Palette */
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --slate-50: #f8fafc;
+            
+            --blue-600: #2563eb;
+            --blue-500: #3b82f6;
+            --blue-100: #dbeafe;
+            
+            --emerald-600: #059669;
+            --emerald-500: #10b981;
+            --emerald-400: #34d399;
+            --emerald-100: #d1fae5;
+            
+            --amber-500: #f59e0b;
+            --amber-400: #fbbf24;
+            --amber-100: #fef3c7;
+
+            --coral-600: #e11d48;
+            --coral-500: #f43f5e;
+            --coral-100: #ffe4e6;
+            
+            --text-main: #334155;
+            --text-light: #64748b;
+            
+            /* Spacing & Borders */
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            
+            /* Typography */
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--slate-100);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--slate-900), var(--slate-800));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-bottom: 5px solid var(--blue-500);
+        }
+
+        .header-title h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .header-title .badge {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.2);
+            color: #93c5fd;
+            border: 1px solid var(--blue-500);
+            padding: 0.25rem 1rem;
+            border-radius: 99px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .header-info-container {
+            max-width: 900px;
+            margin: 2rem auto 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            text-align: left;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+        }
+
+        .info-card h3 {
+            color: var(--emerald-400);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-card ul {
+            list-style: none;
+            color: var(--slate-200);
+            font-size: 0.95rem;
+        }
+        .info-card li { margin-bottom: 0.5rem; }
+        .info-card li::before {
+            content: "•";
+            color: var(--blue-400);
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+
+        .tab-nav-container {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .tab-nav {
+            display: flex;
+            gap: 0.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tab-btn {
+            background: var(--slate-100);
+            border: 1px solid var(--slate-200);
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-weight: 600;
+            color: var(--slate-600);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.95rem;
+        }
+
+        .tab-btn:hover { background: var(--slate-200); }
+        .tab-btn.active {
+            background: var(--blue-600);
+            color: white;
+            border-color: var(--blue-600);
+            box-shadow: var(--shadow-md);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            color: var(--slate-900);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--slate-100);
+        }
+
+        /* Bridging Context Book Reference Block */
+        .book-ref {
+            display: flex;
+            flex-direction: column;
+            border-left: 4px solid var(--blue-500);
+            background: var(--slate-50);
+            padding: 1.5rem;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin-bottom: 2rem;
+        }
+
+        .book-badge {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--blue-600);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+        
+        .instruction-original {
+            color: var(--slate-700);
+            font-style: italic;
+            margin-bottom: 0.75rem;
+            padding-left: 1rem;
+            border-left: 2px solid var(--slate-300);
+        }
+
+        .bridging-context {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: var(--radius-sm);
+        }
+
+        .bridging-context strong {
+            color: var(--blue-700);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--blue-600);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 1rem;
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+        }
+        .btn-primary:hover { background: var(--blue-500); }
+
+        .btn-secondary {
+            background: var(--slate-200);
+            color: var(--slate-800);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-secondary:hover { background: var(--slate-300); }
+
+        .feedback-banner {
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            margin-top: 1rem;
+            font-weight: 600;
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .feedback-banner.success {
+            display: block;
+            background: var(--emerald-100);
+            color: var(--emerald-600);
+            border: 1px solid var(--emerald-500);
+        }
+        .feedback-banner.error {
+            display: block;
+            background: var(--coral-100);
+            color: var(--coral-600);
+            border: 1px solid var(--coral-600);
+        }
+
+        .ai-thinker {
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+            border: 1px solid #c7d2fe;
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            color: #4f46e5;
+            cursor: pointer;
+            user-select: none;
+        }
+        .ai-content {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #c7d2fe;
+            color: var(--slate-700);
+        }
+        .ai-content.show { display: block; }
+
+        .quiz-grid { display: grid; gap: 1rem; }
+        .quiz-item { 
+            display: grid; 
+            grid-template-columns: auto 1fr auto; 
+            align-items: center; 
+            gap: 1rem; 
+            background: var(--slate-50); 
+            padding: 1rem; 
+            border-radius: var(--radius-sm); 
+            border: 1px solid var(--slate-200); 
+        }
+        .quiz-item select, .quiz-item input { 
+            padding: 0.5rem; 
+            border: 1px solid var(--slate-300); 
+            border-radius: var(--radius-sm); 
+            font-family: inherit; 
+        }
+
+        /* Dispatch Gamified Layout */
+        .dispatch-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        @media (max-width: 768px) { .dispatch-grid { grid-template-columns: 1fr; } }
+        .dispatch-card {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .dispatch-card strong { color: var(--amber-600); font-size: 0.85rem; text-transform: uppercase;}
+
+        /* Rubric & Wrap Up */
+        .rubric-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        .rubric-table th, .rubric-table td { border: 1px solid var(--slate-300); padding: 0.75rem; text-align: left; }
+        .rubric-table th { background: var(--slate-100); }
+        .rubric-input { width: 60px; padding: 0.5rem; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); }
+
+        .wrap-up-banner {
+            background: linear-gradient(135deg, var(--slate-900), var(--slate-800));
+            color: white;
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            border-top: 8px solid var(--emerald-500);
+            margin-top: 2rem;
+        }
+        .wrap-up-banner h2 { color: var(--emerald-400); font-size: 2rem; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="header-title">
+                <span class="badge">Level: Pre-Independent 3</span>
+                <h1>A News Career</h1>
+                <p>Class 13 — Unit 9</p>
+            </div>
+            <div class="header-info-container">
+                <div class="info-card">
+                    <h3>📋 Agenda</h3>
+                    <ul>
+                        <li>Warm-Up: The Visual Detective</li>
+                        <li>Vocabulary: The Editor's Dispatch</li>
+                        <li>Listening: Field Experts</li>
+                        <li>Writing: The Undercover Profile</li>
+                        <li>Speaking: The Hot Seat Interview</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>🎯 Objectives</h3>
+                    <ul>
+                        <li>Apply modals of deduction to images</li>
+                        <li>Master 15 advanced media career titles</li>
+                        <li>Express opinions effectively in writing</li>
+                        <li>Conduct a dynamic job interview</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="tab-nav-container">
+        <nav class="tab-nav">
+            <button class="tab-btn active" onclick="switchTab('tab1')">1. Warm Up</button>
+            <button class="tab-btn" onclick="switchTab('tab2')">2. Vocabulary</button>
+            <button class="tab-btn" onclick="switchTab('tab3')">3. Listening</button>
+            <button class="tab-btn" onclick="switchTab('tab4')">4. Writing</button>
+            <button class="tab-btn" onclick="switchTab('tab5')" style="background: var(--blue-100); color: var(--blue-800); font-weight: bold; border-color: var(--blue-300);">5. Speaking & Project</button>
+        </nav>
+    </div>
+
+    <main>
+        <section id="tab1" class="tab-content active">
+            <div class="card">
+                <div class="book-ref">
+                    <span class="book-badge">📘 Class Activation: The Visual Detective</span>
+                    <div class="bridging-context">
+                        <strong>🔗 Connection to previous class:</strong>
+                        <p style="color: var(--slate-700); font-size: 0.95rem; margin-top: 0.5rem;">In Class 12, we mastered Modals of Deduction (must, might, can't). Before we dive into News Careers today, let's warm up those deduction skills visually! Click the Baamboozle link below to view mystery images on the screen. As a class, log your deductions using the digital tool below.</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-bottom: 2.5rem;">
+                    <a href="https://www.baamboozle.com/quiz/1378949/1" target="_blank" class="btn-primary" style="font-size: 1.25rem; padding: 1rem 2rem; background: var(--amber-500); color: var(--slate-900); display: inline-flex; align-items: center; gap: 0.5rem;">
+                        <span>🎮</span> Open "What is it?" Baamboozle Game
+                    </a>
+                </div>
+
+                <h2 class="section-title">The Deduction Logger</h2>
+                <p style="margin-bottom: 1.5rem; color: var(--slate-600);">For each image your teacher shows, write down 3 deductions based on your level of certainty.</p>
+                
+                <div style="background: var(--slate-50); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--slate-200);">
+                    <div style="margin-bottom: 1rem;">
+                        <label style="font-weight: bold; color: var(--coral-600);">0% Certain (Impossible):</label>
+                        <input type="text" placeholder="It can't be a... because..." style="width: 100%; padding: 0.75rem; margin-top: 0.5rem; border: 1px solid var(--slate-300); border-radius: var(--radius-sm);">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <label style="font-weight: bold; color: var(--amber-500);">50% Certain (Possible):</label>
+                        <input type="text" placeholder="It might/could be a... because..." style="width: 100%; padding: 0.75rem; margin-top: 0.5rem; border: 1px solid var(--slate-300); border-radius: var(--radius-sm);">
+                    </div>
+                    <div>
+                        <label style="font-weight: bold; color: var(--emerald-600);">99% Certain (Evidence):</label>
+                        <input type="text" placeholder="It must be a... because..." style="width: 100%; padding: 0.75rem; margin-top: 0.5rem; border: 1px solid var(--slate-300); border-radius: var(--radius-sm);">
+                    </div>
+                </div>
+
+                <div class="ai-thinker">
+                    <div class="ai-header" onclick="toggleAI('ai_warmup')">
+                        🤖 AI Co-Thinker: Need an example?
+                    </div>
+                    <div id="ai_warmup" class="ai-content">
+                        <strong>Example (Looking at a blurry red circle):</strong>
+                        <ul>
+                            <li>"It <strong>can't be</strong> an apple because the texture is completely smooth."</li>
+                            <li>"It <strong>might be</strong> a balloon, but there's no string attached."</li>
+                            <li>"It <strong>must be</strong> a ball because it looks like it's bouncing off the ground!"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab2" class="tab-content">
+            <div class="card">
+                <div class="book-ref">
+                    <span class="book-badge">📘 Book Reference: Vocabulary — News Careers (Page 92)</span>
+                    <p class="instruction-original">"Look at the pictures. Match the careers from the box with the correct pictures... Talk about what skills a person needs to do each of the jobs."</p>
+                    <div class="bridging-context">
+                        <strong>🔗 Connection to your book:</strong>
+                        <p style="color: var(--slate-700); font-size: 0.95rem; margin-top: 0.5rem;">Keep your book open to Page 92 to help you. We are expanding the 8 careers in your book to <strong>15 distinct media roles</strong> to test your knowledge. Welcome to the Newsroom—you are the Chief Editor assigning tasks!</p>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Game: The Editor's Dispatch</h2>
+                <p style="margin-bottom: 1.5rem;">Read the urgent scenario. Select the correct professional to handle the job.</p>
+                
+                <div class="dispatch-grid" id="vocab-dispatch">
+                    <!-- Populated by JS -->
+                </div>
+                
+                <button class="btn-primary" onclick="checkDispatch()">Submit Dispatch Orders</button>
+                <div id="dispatch-feedback" class="feedback-banner"></div>
+
+                <hr style="margin: 3rem 0; border: none; border-top: 1px solid var(--slate-200);">
+
+                <h2 class="section-title">Extended Activity: The Skill Matrix (Pairs)</h2>
+                <p style="margin-bottom: 1.5rem;">In pairs, choose 3 careers from the list above. Discuss and list the top 2 "Hard Skills" (technical abilities) and top 2 "Soft Skills" (personality traits) needed for that specific job.</p>
+                
+                <div style="background: var(--slate-800); color: white; padding: 1.5rem; border-radius: var(--radius-md);">
+                    <h4 style="color: var(--amber-400); margin-bottom: 1rem;">Idea Bank:</h4>
+                    <p style="font-size: 0.9rem; line-height: 1.6;">
+                        <em>Hard Skills:</em> video editing, speaking a foreign language, operating a camera, typing fast, researching public records, understanding weather patterns.<br>
+                        <em>Soft Skills:</em> brave/courageous, good listener, works well under pressure, charismatic, unbiased, creative, detail-oriented.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab3" class="tab-content">
+            <div class="card">
+                <div class="book-ref">
+                    <span class="book-badge">📘 Book Reference: Listening Skill (Page 92)</span>
+                    <p class="instruction-original">"Listen to the interview and choose the correct answers. Listen again and decide who expresses the following opinions."</p>
+                    <div class="bridging-context">
+                        <strong>🔗 Connection to your book:</strong>
+                        <p style="color: var(--slate-700); font-size: 0.95rem; margin-top: 0.5rem;">We have combined exercises B and C from page 92 into one comprehensive 10-question digital assessment. Listen to track 9.06 and answer the questions below.</p>
+                    </div>
+                </div>
+
+                <h2 class="section-title">The Field Experts Assessment</h2>
+                <div class="quiz-grid" id="listening-quiz" style="margin-top: 1rem;">
+                    <!-- JS will populate 10 items here -->
+                </div>
+                <button class="btn-primary" onclick="checkListening()">Submit Answers</button>
+                <div id="listening-feedback" class="feedback-banner"></div>
+
+                <div style="margin-top: 2rem; background: #eff6ff; border-left: 4px solid var(--blue-500); padding: 1.5rem; border-radius: 0 var(--radius-md) var(--radius-md) 0;">
+                    <h4 style="color: var(--blue-700); margin-bottom: 0.5rem;">🗣️ Make it Real: The "Would You" Structure</h4>
+                    <p>To talk about a job that would or wouldn't suit you, use this structure:<br>
+                    <strong>"I'd make a good/terrible [JOB TITLE] because I [REASON]."</strong></p>
+                    <p style="margin-top: 0.5rem; font-style: italic;">e.g., "I'd make a terrible photojournalist because my hands shake when I take photos!"</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab4" class="tab-content">
+            <div class="card">
+                <div class="book-ref">
+                    <span class="book-badge">📘 Book Reference: Writing (Page 93)</span>
+                    <p class="instruction-original">"Read this fact file about a person who works as an undercover investigative journalist... Choose another news career from this lesson. Write about 100 words on whether you think you would like the job."</p>
+                    <div class="bridging-context">
+                        <strong>🔗 Connection to your book (Adapted Task):</strong>
+                        <p style="color: var(--slate-700); font-size: 0.95rem; margin-top: 0.5rem;">The book focuses on news careers, but let's make this more exciting! Instead of a news job, pick <strong>ANY highly unusual, dangerous, or thrilling dream job</strong> (like a Spy, Astronaut, or Stunt Double). Use the opinion phrases from page 93 to write your profile.</p>
+                    </div>
+                </div>
+
+                <h2 class="section-title">The High-Thrills Profile</h2>
+                
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
+                    <div>
+                        <div style="background: var(--slate-50); border: 1px solid var(--slate-200); padding: 1.5rem; border-radius: var(--radius-md); position: sticky; top: 100px;">
+                            <h4 style="color: var(--blue-600); margin-bottom: 1rem;">🧰 Opinion Phrase Toolbox</h4>
+                            <ul style="list-style: none; font-size: 0.95rem; line-height: 1.8;">
+                                <li>✅ "I think it is very..."</li>
+                                <li>✅ "In my opinion, it's..."</li>
+                                <li>✅ "I find that it's hard because..."</li>
+                                <li>✅ "I have the feeling that..."</li>
+                                <li>✅ "It's essential that..."</li>
+                            </ul>
+                            
+                            <div class="ai-thinker" style="margin-top: 1.5rem; padding: 1rem;">
+                                <div class="ai-header" onclick="toggleAI('ai_writing')" style="font-size: 0.9rem;">
+                                    🤖 See B1+ Sample
+                                </div>
+                                <div id="ai_writing" class="ai-content" style="font-size: 0.85rem;">
+                                    <strong>Target Job: Volcano Researcher</strong><br>
+                                    "I think it is very exciting to work near active volcanoes. In my opinion, it's the most amazing scientific job in the world. However, I find that it's hard because my life might be in danger from the lava and toxic gases. It's essential that I wear a protective suit at all times. I have the feeling that most people would hate this extreme heat, but I love it!"
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="productive-task" style="margin-top: 0;">
+                            <strong>Step 1: Define the Role</strong>
+                            <input type="text" placeholder="e.g., Deep Sea Diver, Stunt Double, Secret Agent..." style="width: 100%; padding: 0.75rem; margin: 0.5rem 0 1rem 0; border: 1px solid var(--slate-300); border-radius: var(--radius-sm); font-family: inherit;">
+                            
+                            <strong>Step 2: Draft your 100-word Profile</strong>
+                            <p style="font-size: 0.85rem; color: var(--slate-600); margin-bottom: 0.5rem;">Make sure to use at least 3 phrases from the Toolbox on the left!</p>
+                            <textarea placeholder="Write your high-thrills profile here... Use the opinion phrases to explain why you love it and why it is challenging." style="height: 250px;"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab5" class="tab-content">
+            <div class="card">
+                <div class="book-ref">
+                    <span class="book-badge">📘 Book Reference: Speaking (Page 93)</span>
+                    <p class="instruction-original">"Role-play an interview for the job. Change roles after two or three minutes."</p>
+                    <div class="bridging-context">
+                        <strong>🔗 Connection to your book:</strong>
+                        <p style="color: var(--slate-700); font-size: 0.95rem; margin-top: 0.5rem;">We will conduct the interview role-play from the book, but instead of applying for a news job, you are applying for the <strong>thrilling job</strong> you just wrote about in the previous section! Your partner is the boss interviewing you.</p>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem;">
+                    <div>
+                        <h2 class="section-title">The Hot Seat Interview</h2>
+                        
+                        <div style="background: #fffbeb; border-left: 4px solid #f59e0b; padding: 1.5rem; border-radius: 0 var(--radius-md) var(--radius-md) 0; margin-bottom: 1.5rem;">
+                            <h4 style="color: #b45309; margin-bottom: 0.5rem;">🗣️ Confident Communicator Phrases</h4>
+                            <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">Use these to show off skills the interviewer didn't ask about:</p>
+                            <ul style="font-size: 0.9rem; padding-left: 1rem; line-height: 1.6;">
+                                <li>"Did I mention that I have experience in...?"</li>
+                                <li>"Although I don't have much experience in X, I'm very good at Y."</li>
+                                <li>"I think my experience in [Skill] could help in my role as a [Job]."</li>
+                            </ul>
+                        </div>
+
+                        <p><strong>Interviewer:</strong> Ask about their skills, how they handle danger/stress, and why they want this crazy job.</p>
+                        <p><strong>Candidate:</strong> Answer confidently and use the phrases above to pivot to your strengths.</p>
+                    </div>
+
+                    <div>
+                        <h2 class="section-title">Interactive Grading Rubric</h2>
+                        <p>Evaluator: Fill this out during the live interview.</p>
+                        <input type="text" id="studentName" placeholder="Candidate Name" style="width: 100%; padding: 0.75rem; margin-bottom: 1rem; border: 1px solid var(--slate-300); border-radius: var(--radius-sm);">
+                        <table class="rubric-table">
+                            <tr>
+                                <th>Criteria (1-5)</th>
+                                <th>Score</th>
+                            </tr>
+                            <tr>
+                                <td><strong>Vocabulary:</strong> Describes specific skills accurately</td>
+                                <td><input type="number" id="scoreVocab" class="rubric-input" min="1" max="5" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Grammar:</strong> Uses opinion phrases & structures</td>
+                                <td><input type="number" id="scoreGrammar" class="rubric-input" min="1" max="5" value="5"></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fluency:</strong> Uses "Confident Communicator" pivots</td>
+                                <td><input type="number" id="scoreFluency" class="rubric-input" min="1" max="5" value="5"></td>
+                            </tr>
+                        </table>
+                        <button class="btn-secondary" onclick="generateReport()">Generate Report</button>
+                        <div id="rubric-report" style="margin-top: 1rem; padding: 1rem; background: var(--slate-100); border-radius: var(--radius-sm); font-size: 0.875rem; display: none;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wrap-up-banner">
+                <span style="background: var(--blue-500); padding: 0.25rem 0.75rem; border-radius: 99px; font-weight: bold; font-size: 0.875rem; text-transform: uppercase;">Unit 9 Project — Step 3</span>
+                <h2>🗞️ The Citizen Journalism Newsroom</h2>
+                <p style="font-size: 1.1rem; max-width: 800px; margin: 0 auto 1.5rem auto;">
+                    We are halfway through our mission! Today, your editorial team needs to start producing content for your final "Front Page" presentation.
+                </p>
+                
+                <div style="background: white; color: var(--slate-900); padding: 2rem; border-radius: var(--radius-md); max-width: 800px; margin: 0 auto; text-align: left; box-shadow: var(--shadow-sm);">
+                    
+                    <div style="background: var(--slate-50); padding: 1.5rem; border-left: 4px solid var(--emerald-500); border-radius: 0 var(--radius-md) var(--radius-md) 0; margin-bottom: 2rem;">
+                        <h3 style="color: var(--emerald-700); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;"><span>✅</span> Project Checklist for Today:</h3>
+                        <ol style="margin-left: 1.5rem; font-weight: 500; color: var(--slate-800); line-height: 1.8;">
+                            <li><strong>Review your Pitch:</strong> Regroup with your team and review the story you chose in Class 12.</li>
+                            <li><strong>Write 5 Interview Questions:</strong> The <em>Reporter</em> must draft 5 questions they would ask a witness/expert for this story.</li>
+                            <li><strong>Fact-Check Plan:</strong> The <em>Fact-Checker</em> must list 2 sources they will use to verify the story's details.</li>
+                            <li><strong>Headline Draft:</strong> The <em>Art Director</em> and <em>Editor</em> must brainstorm 3 catchy headline options.</li>
+                        </ol>
+                    </div>
+
+                    <p style="text-align: center; font-weight: bold; color: var(--coral-600);">Next class, we will finalize the article text and assemble the final presentation!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // === Tab Navigation ===
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // === AI Co-Thinker ===
+        function toggleAI(id) {
+            document.getElementById(id).classList.toggle('show');
+        }
+
+        // === Gamified Vocabulary: The Editor's Dispatch (15 items) ===
+        const careers = [
+            "foreign correspondent", "investigative journalist", "news anchor", 
+            "newspaper editor", "photojournalist", "reporter", 
+            "sports journalist", "translator", "meteorologist", 
+            "sound technician", "camera operator", "copy editor", 
+            "webmaster", "political commentator", "graphic designer"
+        ].sort();
+
+        const dispatchScenarios = [
+            { s: "URGENT: I need someone on TV tonight to confidently present the evening headlines to millions of viewers.", a: "news anchor" },
+            { s: "URGENT: The President of France is giving a speech, but we don't speak French. Who can convert his words to English live?", a: "translator" },
+            { s: "URGENT: There's a massive hurricane approaching Florida. Who can analyze the weather data and report on it?", a: "meteorologist" },
+            { s: "URGENT: The audio on our live broadcast is terrible! There's too much background noise. Fix it!", a: "sound technician" },
+            { s: "URGENT: I need someone to fly to Tokyo immediately to cover the economic summit happening there this week.", a: "foreign correspondent" },
+            { s: "URGENT: The championship basketball game is tonight. Get down to the court and write a piece on the winning team.", a: "sports journalist" },
+            { s: "URGENT: We have rumors that a major corporation is illegally dumping chemicals. Spend the next 3 months digging deep to find the truth.", a: "investigative journalist" },
+            { s: "URGENT: The homepage of our news site just crashed! We are losing digital readers by the second. Fix the servers!", a: "webmaster" },
+            { s: "URGENT: The lead article has 10 spelling mistakes and terrible grammar. Who is supposed to check the text before we publish?", a: "copy editor" },
+            { s: "URGENT: A building is on fire downtown! Get down there immediately, ask the firefighters questions, and get the story.", a: "reporter" },
+            { s: "URGENT: We need a powerful, high-resolution image of the protest for the front page tomorrow morning.", a: "photojournalist" },
+            { s: "URGENT: It's election season. We need someone to go on TV and offer their strong opinions on the candidate debates.", a: "political commentator" },
+            { s: "URGENT: The live feed is pointing at the ceiling! Who is managing the equipment in the studio?", a: "camera operator" },
+            { s: "URGENT: We need a chart that clearly shows the rising oil prices for tomorrow's business section. Make it visual.", a: "graphic designer" },
+            { s: "URGENT: I have 50 articles on my desk. I need to decide which story goes on the front page and which ones get cut.", a: "newspaper editor" }
+        ];
+
+        let careerOpts = `<option value="">Select Career...</option>`;
+        careers.forEach(c => careerOpts += `<option value="${c}">${c}</option>`);
+
+        const dispatchContainer = document.getElementById('vocab-dispatch');
+        dispatchScenarios.forEach((item, index) => {
+            dispatchContainer.innerHTML += `
+                <div class="dispatch-card">
+                    <strong>Dispatch #${index + 1}</strong>
+                    <p style="font-size: 0.95rem; margin-bottom: 0.5rem;">${item.s}</p>
+                    <select id="disp-q${index}" style="padding: 0.5rem; border-radius: var(--radius-sm); border: 1px solid var(--slate-300); font-family: inherit;">${careerOpts}</select>
+                </div>
+            `;
+        });
+
+        function checkDispatch() {
+            let score = 0;
+            dispatchScenarios.forEach((item, index) => {
+                const select = document.getElementById(`disp-q${index}`);
+                if (select.value === item.a) {
+                    select.style.borderColor = "var(--emerald-500)";
+                    select.style.backgroundColor = "var(--emerald-100)";
+                    score++;
+                } else {
+                    select.style.borderColor = "var(--coral-600)";
+                    select.style.backgroundColor = "var(--coral-100)";
+                }
+            });
+            const feedback = document.getElementById('dispatch-feedback');
+            feedback.className = `feedback-banner ${score === 15 ? 'success' : 'error'}`;
+            feedback.innerHTML = `You successfully assigned ${score}/15 dispatches! ${score === 15 ? 'Excellent Management, Chief!' : 'Check the red boxes and re-assign your staff.'}`;
+        }
+
+        // === Listening Quiz Logic (10 Items) ===
+        const listeningData = [
+            { q: "1. What is Dana McDonald's job?", opts: ["foreign correspondent", "translator", "professor"], a: "foreign correspondent" },
+            { q: "2. Where does Dana McDonald live currently?", opts: ["England", "the US", "India"], a: "India" },
+            { q: "3. What did Peter Marsden study at college?", opts: ["Arabic", "English and French", "journalism"], a: "English and French" },
+            { q: "4. Where is Peter originally from?", opts: ["the US", "Algeria", "India"], a: "the US" },
+            { q: "5. OPINION: Who worked in a different career in the beginning?", opts: ["Dana", "Peter", "Both"], a: "Dana" },
+            { q: "6. OPINION: Who finds their job quite hard?", opts: ["Dana", "Peter", "Both"], a: "Both" },
+            { q: "7. OPINION: Who doesn’t really speak the language of the country they live in?", opts: ["Dana", "Peter", "Both"], a: "Dana" },
+            { q: "8. OPINION: Who is away from home for long periods of time?", opts: ["Dana", "Peter", "Both"], a: "Dana" },
+            { q: "9. OPINION: Who works for themselves?", opts: ["Dana", "Peter", "Both"], a: "Both" },
+            { q: "10. MAKE IT REAL: 'I'd make a terrible photojournalist because...'", opts: ["I hate taking pictures.", "I speak three languages.", "I love watching TV."], a: "I hate taking pictures." }
+        ];
+
+        const listeningContainer = document.getElementById('listening-quiz');
+        listeningData.forEach((item, index) => {
+            let optionsHTML = `<option value="">Select answer...</option>`;
+            item.opts.forEach(opt => optionsHTML += `<option value="${opt}">${opt}</option>`);
+            
+            listeningContainer.innerHTML += `
+                <div class="quiz-item" style="grid-template-columns: 1fr 200px;">
+                    <span>${item.q}</span>
+                    <select id="list-q${index}">${optionsHTML}</select>
+                </div>
+            `;
+        });
+
+        function checkListening() {
+            let score = 0;
+            listeningData.forEach((item, index) => {
+                const select = document.getElementById(`list-q${index}`);
+                if (select.value === item.a) {
+                    select.style.borderColor = "var(--emerald-500)";
+                    select.style.backgroundColor = "var(--emerald-100)";
+                    score++;
+                } else {
+                    select.style.borderColor = "var(--coral-600)";
+                    select.style.backgroundColor = "var(--coral-100)";
+                }
+            });
+            const feedback = document.getElementById('listening-feedback');
+            feedback.className = `feedback-banner ${score === 10 ? 'success' : 'error'}`;
+            feedback.innerHTML = `You scored ${score}/10. ${score === 10 ? 'Perfect Ear!' : 'Listen again and fix the incorrect answers.'}`;
+        }
+
+        // === Rubric Report Logic ===
+        function generateReport() {
+            const name = document.getElementById('studentName').value || "The Candidate";
+            const v = parseInt(document.getElementById('scoreVocab').value);
+            const g = parseInt(document.getElementById('scoreGrammar').value);
+            const f = parseInt(document.getElementById('scoreFluency').value);
+            const total = v + g + f;
+            const percentage = Math.round((total / 15) * 100);
+            
+            const reportDiv = document.getElementById('rubric-report');
+            reportDiv.style.display = "block";
+            
+            let comment = "";
+            if (percentage >= 90) comment = "You're hired! Excellent use of opinion phrases and smooth pivoting.";
+            else if (percentage >= 70) comment = "Good interview. Try to use more specific vocabulary to describe your skills next time.";
+            else comment = "Review the 'Confident Communicator' phrases and practice pivoting to your strengths.";
+
+            reportDiv.innerHTML = `
+                <strong>Interview Feedback for ${name}:</strong><br>
+                Total Score: ${total}/15 (${percentage}%)<br><br>
+                <em>Evaluator Notes:</em> ${comment}
+            `;
+        }
+    </script>
+</body>
+</html>
